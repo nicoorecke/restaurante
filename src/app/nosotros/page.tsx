@@ -1,109 +1,112 @@
-'use client';
-
-import { useState } from 'react';
 import styles from './page.module.css';
 
-const menuData = {
-  entradas: {
-    label: 'Entradas',
-    note: 'Para compartir o comenzar la experiencia',
-    items: [
-      { name: 'Tabla de embutidos', desc: 'Salame, bondiola, panceta y quesos regionales', price: '$3.200' },
-      { name: 'Provoleta a la brasa', desc: 'Con orégano fresco, tomate asado y pan de campo', price: '$2.800' },
-      { name: 'Chorizo criollo', desc: 'Con chimichurri y limón', price: '$1.900' },
-      { name: 'Mollejas al verdeo', desc: 'Vuelta y vuelta, con cebolla de verdeo y vino blanco', price: '$3.600' },
-    ],
-  },
-  cortes: {
-    label: 'Cortes',
-    note: 'Todo nuestro fuego en un solo plato',
-    items: [
-      { name: 'Entraña fina (300g)', desc: 'Corte premium, tierno y jugoso, a las brasas', price: '$6.200' },
-      { name: 'Bife de chorizo (400g)', desc: 'El clásico argentino, punto exacto', price: '$7.400' },
-      { name: 'Costillar al asador', desc: 'Para dos personas, 12 horas a la cruz', price: '$16.800' },
-      { name: 'Vacío (350g)', desc: 'Lento y a fuego bajo, con salsa criolla', price: '$5.900' },
-      { name: 'Tira de asado', desc: 'Corte tradicional pampeano, con chimichurri', price: '$5.400' },
-    ],
-  },
-  guarniciones: {
-    label: 'Guarniciones',
-    note: 'Para complementar el fuego',
-    items: [
-      { name: 'Papas rústicas', desc: 'Con romero y sal gruesa, al horno de barro', price: '$1.800' },
-      { name: 'Ensalada mixta', desc: 'Verdes, tomate, cebolla morada y aderezo de la casa', price: '$1.600' },
-      { name: 'Grelos salteados', desc: 'Con ajo y oliva', price: '$1.400' },
-      { name: 'Polenta cremosa', desc: 'Con manteca y parmesano', price: '$1.900' },
-    ],
-  },
-  postres: {
-    label: 'Postres',
-    note: 'El cierre perfecto',
-    items: [
-      { name: 'Flan casero', desc: 'Con dulce de leche y crema batida', price: '$1.600' },
-      { name: 'Panqueques de dulce de leche', desc: 'Tibios, con helado de crema', price: '$2.200' },
-      { name: 'Queso y dulce', desc: 'Muzarella o brie con membrillo o batata', price: '$1.800' },
-    ],
-  },
-  bebidas: {
-    label: 'Bebidas',
-    note: 'Vinos, aperitivos y más',
-    items: [
-      { name: 'Malbec Luján de Cuyo', desc: 'Copa / Botella', price: '$1.200 / $5.800' },
-      { name: 'Torrontés Salta', desc: 'Copa / Botella', price: '$1.000 / $4.800' },
-      { name: 'Fernet con Coca', desc: '350ml', price: '$1.400' },
-      { name: 'Agua mineral', desc: 'Con o sin gas, 500ml', price: '$600' },
-      { name: 'Cerveza artesanal', desc: 'Rubia o Stout, pinta', price: '$1.800' },
-    ],
-  },
+export const metadata = {
+  title: 'Nosotros — La Brasa',
 };
 
-type TabKey = keyof typeof menuData;
-
-export default function MenuPage() {
-  const [active, setActive] = useState<TabKey>('entradas');
-  const section = menuData[active];
-
+export default function NosotrosPage() {
   return (
     <>
-      <div className={styles.header}>
-        <div className={styles.header__inner}>
-          <p className="section-label">Carta</p>
-          <h1 className="section-title">Nuestro Menú</h1>
-          <p className={styles.subtitle}>
-            Productos de estación, fuego de quebracho y recetas que no cambian desde que abrimos.
+      <section className={styles.hero}>
+        <div className={styles.hero__inner}>
+          <p className="section-label">Nuestra historia</p>
+          <h1 className="section-title">Fuego, familia<br />y tradición</h1>
+          <p className={styles.hero__sub}>
+            Desde 1998, los Valdés mantienen encendido el mismo fuego en Palermo.
+            Una historia que empezó como un sueño y hoy es parte del alma gastronómica de Buenos Aires.
           </p>
         </div>
-      </div>
+      </section>
 
-      <div className={styles.tabs}>
-        <div className={styles.tabs__inner}>
-          {(Object.keys(menuData) as TabKey[]).map((key) => (
-            <button
-              key={key}
-              className={`${styles.tab} ${active === key ? styles.active : ''}`}
-              onClick={() => setActive(key)}
-            >
-              {menuData[key].label}
-            </button>
+      {/* Story */}
+      <section className={styles.story}>
+        <div className={styles.story__inner}>
+          <div className={styles.story__text}>
+            <p className="section-label">El origen</p>
+            <h2 className="section-title" style={{ textAlign: 'left', marginBottom: '32px' }}>
+              Don Héctor y el primer fuego
+            </h2>
+            <p>
+              Todo comenzó con Héctor Valdés, un tucumano que llegó a Buenos Aires con una sola certeza:
+              nadie en la ciudad sabía hacer un asado como en el norte. En marzo de 1998 alquiló un
+              pequeño local en Palermo, armó una parrilla artesanal y abrió sin cartel ni publicidad.
+            </p>
+            <p>
+              La fila desbordaba la vereda en menos de un mes. No había secreto: leña de quebracho,
+              sal gruesa, tiempos respetados. El fuego hacía el resto.
+            </p>
+            <p>
+              Hoy su hijo Martín lidera la cocina incorporando técnicas contemporáneas sin traicionar
+              nunca la esencia: el contacto directo entre la llama y la carne, sin atajos ni concesiones.
+            </p>
+          </div>
+          <div className={styles.story__visual}>
+            <div className={styles.story__stat_grid}>
+              {[
+                { n: '25+', label: 'Años de historia' },
+                { n: '18', label: 'Premios gastronómicos' },
+                { n: '400+', label: 'Comensales por semana' },
+                { n: '3', label: 'Generaciones' },
+              ].map((s) => (
+                <div key={s.label} className={styles.story__stat}>
+                  <strong>{s.n}</strong>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className={styles.story__quote}>
+              <blockquote>
+                "El asado no es una técnica, es una conversación entre el fuego y la paciencia."
+              </blockquote>
+              <cite>— Héctor Valdés, fundador</cite>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className={styles.team}>
+        <div className={styles.team__header}>
+          <p className="section-label">El equipo</p>
+          <h2 className="section-title">Quiénes somos</h2>
+          <div className="divider" />
+        </div>
+        <div className={styles.team__grid}>
+          {[
+            { emoji: '👨‍🍳', name: 'Martín Valdés', role: 'Chef & propietario', bio: 'Hijo de Héctor, formado en Buenos Aires y San Sebastián. Fusiona la técnica del fuego con la vanguardia culinaria.' },
+            { emoji: '🔥', name: 'Roberto Cáceres', role: 'Maestro parrillero', bio: '30 años frente al fuego. Conoce cada corte como si fuera propio y maneja la brasa con precisión milimétrica.' },
+            { emoji: '🍷', name: 'Valentina Greco', role: 'Sommelier', bio: 'Formada en Mendoza y certificada por el WSET. Diseñó nuestra cava y los maridajes de la carta estacional.' },
+          ].map((t) => (
+            <div key={t.name} className={styles.team__card}>
+              <div className={styles.team__avatar}>{t.emoji}</div>
+              <p className={styles.team__name}>{t.name}</p>
+              <p className={styles.team__role}>{t.role}</p>
+              <p className={styles.team__bio}>{t.bio}</p>
+            </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      <section className={styles.menu}>
-        <div className={styles.menu__inner}>
-          <h2 className={styles.section__title}>{section.label}</h2>
-          <p className={styles.section__note}>{section.note}</p>
-          <div className={styles.items}>
-            {section.items.map((item) => (
-              <div key={item.name} className={styles.item}>
-                <div className={styles.item__left}>
-                  <p className={styles.item__name}>{item.name}</p>
-                  <p className={styles.item__desc}>{item.desc}</p>
-                </div>
-                <span className={styles.item__price}>{item.price}</span>
-              </div>
-            ))}
-          </div>
+      {/* Values */}
+      <section className={styles.values}>
+        <div className={styles.values__header}>
+          <p className="section-label">Lo que nos mueve</p>
+          <h2 className="section-title">Nuestros valores</h2>
+          <div className="divider" />
+        </div>
+        <div className={styles.values__grid}>
+          {[
+            { icon: '🔥', title: 'Fuego real', desc: 'Solo leña de quebracho. Nunca gas, nunca atajos.' },
+            { icon: '🌿', title: 'Origen trazado', desc: 'Cada insumo viene de proveedores que conocemos hace años.' },
+            { icon: '🤝', title: 'Hospitalidad', desc: 'Recibimos a cada comensal como si fuera la primera y última vez.' },
+            { icon: '📖', title: 'Legado', desc: 'Cuidamos las recetas de don Héctor como documentos históricos.' },
+          ].map((v) => (
+            <div key={v.title} className={styles.values__item}>
+              <div className={styles.values__icon}>{v.icon}</div>
+              <p className={styles.values__title}>{v.title}</p>
+              <p className={styles.values__desc}>{v.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
     </>
